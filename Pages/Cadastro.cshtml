@@ -13,7 +13,8 @@
     <input asp-for="Imaginario.numero" type="number" />
 
     <label>Nome</label>
-    <input asp-for="Imaginario.Nome" />
+    <input asp-for="Imaginario.Nome" required />
+    <span asp-validation-for="Imaginario.Nome"></span>
 
     <h2>Informações físicas</h2>
 
@@ -124,6 +125,15 @@
     <button type="submit">Cadastrar Imaginário</button>
 
 </form>
+
+
+
+
+
+
+
+
+
 
 
 

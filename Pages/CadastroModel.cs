@@ -1,6 +1,8 @@
 
 
 
+
+
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Hosting;
@@ -35,7 +37,16 @@ public class CadastroModel : PageModel
 
     public async Task<IActionResult> OnPostAsync()
     {
-        // Cria a pasta onde as imagens serão armazenadas.
+        if (string.IsNullOrWhiteSpace(Imaginario.Nome))
+        {
+            ModelState.AddModelError(
+                "Imaginario.Nome",
+                "O nome é obrigatório."
+            );
+
+            return Page();
+        }
+
         string pasta = Path.Combine(
             _environment.ContentRootPath,
             "wwwroot",
@@ -44,7 +55,6 @@ public class CadastroModel : PageModel
 
         Directory.CreateDirectory(pasta);
 
-        // Verifica se existe uma imagem principal.
         if (ImagemPrincipal != null && ImagemPrincipal.Length > 0)
         {
             string extensao = Path.GetExtension(
@@ -70,15 +80,11 @@ public class CadastroModel : PageModel
                 await ImagemPrincipal.CopyToAsync(stream);
             }
 
-            // Guarda o caminho no Model Imaginario.
             Imaginario.Imagem = "/imagens/" + nomeArquivo;
         }
 
-        // Salva o imaginário no banco.
-        // O banco gera o ID automaticamente.
         _diario.Adicionar(Imaginario);
 
-        // Salva todas as imagens da galeria.
         foreach (var arquivo in Arquivos)
         {
             if (arquivo != null && arquivo.Length > 0)
@@ -103,7 +109,6 @@ public class CadastroModel : PageModel
 
                 string caminhoBanco = "/imagens/" + nomeArquivo;
 
-                // Vincula a imagem ao imaginário pelo ID.
                 _diario.AdicionarImagem(
                     Imaginario.Id,
                     caminhoBanco
@@ -128,5 +133,9 @@ public class CadastroModel : PageModel
         return extensoesPermitidas.Contains(extensao);
     }
 }
+
+
+
+
 
 
