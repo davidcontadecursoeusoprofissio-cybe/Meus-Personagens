@@ -1,5 +1,7 @@
 
 
+
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using tccReladorioDeCriacao.Models;
 using tccReladorioDeCriacao.Data;
@@ -21,7 +23,13 @@ namespace tccReladorioDeCriacao.Pages
         {
             Imaginarios = _diario.PuxarElementosdoImaginario();
         }
+
+        public IActionResult OnPostDeletar(int id)
+        {
+            _diario.Deletar(id);
+
+            return RedirectToPage();
+        }
     }
 }
-
 

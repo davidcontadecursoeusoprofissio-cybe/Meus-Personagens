@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "KX3KfSrN66SoLAdS+pwdktzESP7oPPGDjv1H1a9LV3I=",
+  "Hash": "ztQA6Qt+J1hI7+rR4F0gQL08YdEJCw7fm8oYkzD5aLE=",
   "Source": "tccReladorioDeCriacao",
   "BasePath": "_content/tccReladorioDeCriacao",
   "Mode": "Default",
@@ -91,6 +91,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\favicon.ico"
+    },
+    {
+      "Identity": "C:\\Users\\CENTE\\tccReladorioDeCriacao\\wwwroot\\imagens\\27789a1b-21eb-495b-ac78-bda633c54c7e.jpg",
+      "SourceId": "tccReladorioDeCriacao",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\CENTE\\tccReladorioDeCriacao\\wwwroot\\",
+      "BasePath": "_content/tccReladorioDeCriacao",
+      "RelativePath": "imagens/27789a1b-21eb-495b-ac78-bda633c54c7e.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\imagens\\27789a1b-21eb-495b-ac78-bda633c54c7e.jpg"
     },
     {
       "Identity": "C:\\Users\\CENTE\\tccReladorioDeCriacao\\wwwroot\\imagens\\a293466c-7bd8-43e1-be97-1f3b11ac6da1.jpg",

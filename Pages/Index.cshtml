@@ -1,5 +1,8 @@
 ﻿
 
+
+
+
 @page
 @model tccReladorioDeCriacao.Pages.IndexModel
 
@@ -30,10 +33,22 @@
 
             <p>Número: @imaginario.numero</p>
 
+            <form method="post" asp-page-handler="Deletar">
+                <input type="hidden" name="id" value="@imaginario.Id" />
+
+                <button type="submit"
+                        onclick="return confirm('Deseja realmente apagar este personagem?')">
+                    Apagar
+                </button>
+            </form>
+
         </div>
     }
 
 </div>
+
+
+
 
 
 
