@@ -1,4 +1,116 @@
-CSS — aparência completa do livro 
+
+/* =================================
+   CONFIGURAÇÃO GERAL DO SITE
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    position: relative;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #24150d, #50321f, #2e1b10);
+    color: #382719;
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+/* =================================
+   CONTAINER PRINCIPAL
+================================= */
+
+.container {
+    max-width: 100% !important;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+main {
+    width: 100%;
+    min-height: calc(100vh - 170px);
+    padding-top: 15px;
+    padding-bottom: 30px;
+}
+
+/* =================================
+   MENU / NAVBAR
+================================= */
+
+header {
+    width: 100%;
+}
+
+.navbar {
+    background: linear-gradient(120deg, #422313, #754626, #382014) !important;
+    border: none !important;
+    border-bottom: 5px solid #29170e !important;
+    padding: 15px 25px;
+    margin-bottom: 0 !important;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .5);
+}
+
+.navbar .container {
+    max-width: 1200px !important;
+    margin: auto;
+}
+
+.navbar-brand {
+    color: #e8c88d !important;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    white-space: normal;
+    text-decoration: none;
+}
+
+.navbar-brand:hover {
+    color: #fff0cc !important;
+}
+
+.navbar-nav {
+    gap: 12px;
+}
+
+.navbar .nav-link {
+    color: #e8c88d !important;
+    font-size: 17px;
+    padding: 10px 18px !important;
+    border-radius: 5px;
+    transition: .3s;
+}
+
+.navbar .nav-link:hover {
+    background: #80512c;
+    color: #fff0cc !important;
+}
+
+.navbar-toggler {
+    border: 1px solid #e8c88d !important;
+}
+
+.navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+}
+
+/* =================================
+   LINKS
+================================= */
+
+a {
+    color: #80512c;
+    transition: .3s;
+}
+
+a:hover {
+    color: #a47b46;
+}
 
 /* =================================
    CAPA DO LIVRO
@@ -85,6 +197,7 @@ CSS — aparência completa do livro
     border-radius: 10px;
     box-shadow: 0 20px 40px #000;
     perspective: 1800px;
+    margin: 20px auto;
 }
 
 .livro-aberto.livro-visivel {
@@ -105,14 +218,13 @@ CSS — aparência completa do livro
 }
 
 /* =================================
-   FOLHAS
+   PÁGINAS
 ================================= */
 
 .pagina {
     width: 50%;
     min-height: 620px;
     padding: 35px;
-    box-sizing: border-box;
     background: #f1dfb9;
     color: #382719;
     box-shadow: inset 0 0 25px #b99b6c;
@@ -126,6 +238,24 @@ CSS — aparência completa do livro
 
 .pagina-direita {
     border-radius: 0 7px 7px 0;
+}
+
+.pagina h1,
+.pagina h2,
+.livro h1,
+.livro h2 {
+    color: #59351e;
+    font-family: Georgia, serif;
+}
+
+.pagina h1 {
+    border-bottom: 2px solid #b99b6c;
+    padding-bottom: 12px;
+}
+
+.pagina hr {
+    border-color: #b99b6c;
+    opacity: 1;
 }
 
 /* =================================
@@ -144,6 +274,7 @@ CSS — aparência completa do livro
     height: 150px;
     object-fit: cover;
     border: 4px solid #b99b6c;
+    border-radius: 5px;
 }
 
 .personagem-card a {
@@ -151,9 +282,18 @@ CSS — aparência completa do livro
     text-decoration: none;
 }
 
+.personagem-card a:hover {
+    color: #a47b46;
+}
+
+.personagem-card h3 {
+    margin-top: 12px;
+}
+
 .sem-imagem {
     padding: 40px;
     background: #dfcba5;
+    border: 2px dashed #a47b46;
 }
 
 /* =================================
@@ -161,6 +301,7 @@ CSS — aparência completa do livro
 ================================= */
 
 .livro-container {
+    width: 100%;
     max-width: 1100px;
     margin: 35px auto;
     padding: 15px;
@@ -218,6 +359,45 @@ CSS — aparência completa do livro
 }
 
 /* =================================
+   CAMPOS DOS FORMULÁRIOS
+================================= */
+
+.livro-container label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #59351e;
+}
+
+.livro-container input,
+.livro-container textarea,
+.livro-container select {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 12px;
+    border: 1px solid #b99b6c;
+    border-radius: 5px;
+    background: #fff8e9;
+    color: #382719;
+    font-family: Georgia, serif;
+}
+
+.livro-container textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.livro-container input:focus,
+.livro-container textarea:focus,
+.livro-container select:focus {
+    outline: none;
+    border-color: #80512c;
+    box-shadow: 0 0 5px #b58a4b;
+}
+
+/* =================================
    DETALHES DO PERSONAGEM
 ================================= */
 
@@ -231,6 +411,12 @@ CSS — aparência completa do livro
     overflow-y: auto;
 }
 
+.livro-detalhes img {
+    max-width: 100%;
+    border: 4px solid #b99b6c;
+    border-radius: 5px;
+}
+
 .livro-detalhes input,
 .livro-detalhes textarea {
     width: 100%;
@@ -242,7 +428,10 @@ CSS — aparência completa do livro
    BOTÕES
 ================================= */
 
-.botao-livro {
+.botao-livro,
+.personagem-card button,
+.personagem-card form button {
+    display: inline-block;
     background: #59351e;
     color: #fff0cc;
     border: 1px solid #a47b46;
@@ -250,10 +439,19 @@ CSS — aparência completa do livro
     margin: 8px 4px;
     cursor: pointer;
     border-radius: 5px;
+    text-decoration: none;
+    font-family: Georgia, serif;
 }
 
-.botao-livro:hover {
+.botao-livro:hover,
+.personagem-card button:hover {
     background: #80512c;
+    color: #fff0cc;
+}
+
+.botao-livro:focus,
+button:focus {
+    outline-color: #b58a4b;
 }
 
 /* =================================
@@ -301,10 +499,42 @@ body.virada-saindo::after {
 }
 
 /* =================================
+   RODAPÉ
+================================= */
+
+footer.footer {
+    position: relative;
+    bottom: auto;
+    width: 100%;
+    min-height: 65px;
+    margin-top: 30px;
+    padding: 15px;
+    background: #29170e;
+    color: #e8c88d !important;
+    border-top: 3px solid #754626 !important;
+    text-align: center;
+    white-space: normal;
+    line-height: 30px;
+}
+
+footer.footer a {
+    color: #e8c88d;
+    text-decoration: none;
+}
+
+footer.footer a:hover {
+    color: #fff0cc;
+}
+
+/* =================================
    CELULAR
 ================================= */
 
 @media (max-width: 768px) {
+
+    main {
+        min-height: auto;
+    }
 
     .livro-aberto,
     .livro-detalhes {
@@ -322,11 +552,37 @@ body.virada-saindo::after {
         border-bottom: 2px solid #b99b6c;
     }
 
+    .livro-container {
+        margin: 15px auto;
+        padding: 8px;
+    }
+
     .livro-container .livro {
         padding: 20px;
     }
 
+    .capa-container {
+        min-height: 75vh;
+        padding: 15px;
+    }
+
     .capa-livro {
         min-height: 450px;
+    }
+
+    .capa-titulo h1 {
+        font-size: 27px;
+    }
+
+    .navbar-brand {
+        font-size: 18px;
+    }
+
+    .livro-aberto {
+        padding: 8px;
+    }
+
+    .livro-detalhes .pagina {
+        overflow-y: visible;
     }
 }
