@@ -2,6 +2,7 @@
 
 
 
+
 @page "{id:int}"
 @model tccReladorioDeCriacao.Pages.DetalhesModel
 
@@ -35,6 +36,7 @@
                                  alt="Imagem de @Model.Imaginario.Nome"
                                  style="width:140px; height:140px; object-fit:cover;" />
 
+                            <!-- SUBSTITUIR IMAGEM -->
                             <form method="post"
                                   asp-page-handler="EditarImagem"
                                   enctype="multipart/form-data">
@@ -52,6 +54,7 @@
                                 </button>
                             </form>
 
+                            <!-- APAGAR IMAGEM -->
                             <form method="post" asp-page-handler="DeletarImagem">
 
                                 <input type="hidden" name="Id" value="@Model.Id" />
@@ -68,6 +71,7 @@
 
                 <hr />
 
+                <!-- ADICIONAR IMAGENS -->
                 <h2>Adicionar imagens à galeria</h2>
 
                 <form method="post"
@@ -88,6 +92,7 @@
 
                 <hr />
 
+                <!-- ALTERAR IMAGEM PRINCIPAL -->
                 <h2>Alterar imagem principal</h2>
 
                 <form method="post"
@@ -110,4 +115,55 @@
             <!-- PÁGINA DIREITA -->
             <div class="pagina pagina-direita">
 
-                <!-- O formulário Informações completas continua aqui -->
+                <h1>Informações completas</h1>
+
+                <p><strong>Número:</strong> @Model.Imaginario.numero</p>
+
+                <p><strong>Nome:</strong> @Model.Imaginario.Nome</p>
+
+                <p><strong>Altura:</strong> @Model.Imaginario.Altura</p>
+
+                <p><strong>Idade:</strong> @Model.Imaginario.Idade</p>
+
+                <p><strong>Ano:</strong> @Model.Imaginario.Ano</p>
+
+                <p><strong>Local:</strong> @Model.Imaginario.Local</p>
+
+                <h2>Descrição do local</h2>
+                <p>@Model.Imaginario.DescricaoLocal</p>
+
+                <h2>Descrição</h2>
+                <p>@Model.Imaginario.Descricao</p>
+
+                <h2>Contexto histórico</h2>
+                <p>@Model.Imaginario.ContextoHistorico</p>
+
+                <p>@Model.Imaginario.DescricaContexto</p>
+
+                <h2>Ponto fraco</h2>
+                <p>@Model.Imaginario.PontoFraco</p>
+
+                <p>@Model.Imaginario.DescricaoPontoFraco</p>
+
+                <h2>Morte</h2>
+                <p>@Model.Imaginario.Morte</p>
+
+                <p>@Model.Imaginario.DescricaoMorte</p>
+
+                <h2>Atributos</h2>
+
+                <p><strong>Inteligência:</strong> @Model.Imaginario.Inteligencia</p>
+
+                <p><strong>Força:</strong> @Model.Imaginario.Força</p>
+
+                <p><strong>Velocidade:</strong> @Model.Imaginario.Velocidade</p>
+
+                <p><strong>Defesa:</strong> @Model.Imaginario.Defesa</p>
+
+                <p><strong>Poder:</strong> @Model.Imaginario.Poder</p>
+
+            </div>
+
+        </div>
+    </div>
+}
