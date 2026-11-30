@@ -1,140 +1,192 @@
 
 
+
+
 @page
 @model CadastroModel
 
-<h1>Cadastrar Imaginário</h1>
+<div class="livro-container">
 
-<form method="post" enctype="multipart/form-data">
+    <div class="livro">
+        <form method="post"
+              enctype="multipart/form-data"
+              id="formCadastro"
+              data-page-turn-submit>
 
-    <h2>Identificação</h2>
+            <div class="folha-form ativa">
 
-    <label>Número</label>
-    <input asp-for="Imaginario.numero" type="number" />
+                <h1>Cadastrar Imaginário</h1>
+                <h2>Identificação</h2>
 
-    <label>Nome</label>
-    <input asp-for="Imaginario.Nome" required />
-    <span asp-validation-for="Imaginario.Nome"></span>
+                <label>Número</label>
+                <input asp-for="Imaginario.numero" type="number" />
 
-    <h2>Informações físicas</h2>
+                <label>Nome</label>
+                <input asp-for="Imaginario.Nome" required />
+                <span asp-validation-for="Imaginario.Nome"></span>
 
-    <label>Altura</label>
-    <input asp-for="Imaginario.Altura" type="number" step="0.01" />
+                <h2>Informações físicas</h2>
 
-    <label>Idade</label>
-    <input asp-for="Imaginario.Idade" type="number" />
+                <label>Altura</label>
+                <input asp-for="Imaginario.Altura" type="number" step="0.01" />
 
-    <label>Ano</label>
-    <input asp-for="Imaginario.Ano" type="number" step="0.01" />
+                <label>Idade</label>
+                <input asp-for="Imaginario.Idade" type="number" />
 
-    <label>Inteligência</label>
-    <input asp-for="Imaginario.Inteligencia" type="number" step="0.01" />
+                <label>Ano</label>
+                <input asp-for="Imaginario.Ano" type="number" step="0.01" />
 
-    <label>Força</label>
-    <input asp-for="Imaginario.Força" type="number" step="0.01" />
+                <label>Inteligência</label>
+                <input asp-for="Imaginario.Inteligencia" type="number" step="0.01" />
 
-    <label>Velocidade</label>
-    <input asp-for="Imaginario.Velocidade" type="number" step="0.01" />
+                <label>Força</label>
+                <input asp-for="Imaginario.Força" type="number" step="0.01" />
 
-    <label>Defesa</label>
-    <input asp-for="Imaginario.Defesa" type="number" step="0.01" />
+                <label>Velocidade</label>
+                <input asp-for="Imaginario.Velocidade" type="number" step="0.01" />
 
-    <label>Poder</label>
-    <input asp-for="Imaginario.Poder" type="number" step="0.01" />
+                <label>Defesa</label>
+                <input asp-for="Imaginario.Defesa" type="number" step="0.01" />
 
-    <label>Descrição dos pontos físicos</label>
-    <textarea asp-for="Imaginario.DescricaodosPontosFisicos"></textarea>
+                <label>Poder</label>
+                <input asp-for="Imaginario.Poder" type="number" step="0.01" />
 
-    <h2>Localização</h2>
+                <label>Descrição dos pontos físicos</label>
+                <textarea asp-for="Imaginario.DescricaodosPontosFisicos"></textarea>
 
-    <label>Local</label>
-    <input asp-for="Imaginario.Local" />
+                <button type="button" class="botao-livro" data-next-page>
+                    Próxima página →
+                </button>
 
-    <label>Descrição do local</label>
-    <textarea asp-for="Imaginario.DescricaoLocal"></textarea>
+            </div>
 
-    <h2>História</h2>
+            <div class="folha-form">
 
-    <label>Descrição</label>
-    <textarea asp-for="Imaginario.Descricao"></textarea>
+                <h2>Localização</h2>
 
-    <label>Contexto histórico</label>
-    <textarea asp-for="Imaginario.ContextoHistorico"></textarea>
+                <label>Local</label>
+                <input asp-for="Imaginario.Local" />
 
-    <label>Descrição do contexto</label>
-    <textarea asp-for="Imaginario.DescricaContexto"></textarea>
+                <label>Descrição do local</label>
+                <textarea asp-for="Imaginario.DescricaoLocal"></textarea>
 
-    <h2>Ponto fraco e morte</h2>
+                <h2>História</h2>
 
-    <label>Ponto fraco</label>
-    <textarea asp-for="Imaginario.PontoFraco"></textarea>
+                <label>Descrição</label>
+                <textarea asp-for="Imaginario.Descricao"></textarea>
 
-    <label>Descrição do ponto fraco</label>
-    <textarea asp-for="Imaginario.DescricaoPontoFraco"></textarea>
+                <label>Contexto histórico</label>
+                <textarea asp-for="Imaginario.ContextoHistorico"></textarea>
 
-    <label>Morte</label>
-    <textarea asp-for="Imaginario.Morte"></textarea>
+                <label>Descrição do contexto</label>
+                <textarea asp-for="Imaginario.DescricaContexto"></textarea>
 
-    <label>Descrição da morte</label>
-    <textarea asp-for="Imaginario.DescricaoMorte"></textarea>
+                <button type="button" class="botao-livro" data-prev-page>
+                    ← Página anterior
+                </button>
 
-    <h2>Poderes</h2>
+                <button type="button" class="botao-livro" data-next-page>
+                    Próxima página →
+                </button>
 
-    <label>Poder de ataque</label>
-    <input asp-for="Imaginario.PoderdeAtaque" type="number" step="0.01" />
+            </div>
 
-    <label>Poder de defesa</label>
-    <input asp-for="Imaginario.PoderdeDefesa" type="number" step="0.01" />
+            <div class="folha-form">
 
-    <label>Poder de velocidade</label>
-    <input asp-for="Imaginario.PoderdeVelocidade" type="number" step="0.01" />
+                <h2>Ponto fraco e morte</h2>
 
-    <label>Tipo de poderes</label>
-    <textarea asp-for="Imaginario.TipodePoderes"></textarea>
+                <label>Ponto fraco</label>
+                <textarea asp-for="Imaginario.PontoFraco"></textarea>
 
-    <label>Limitações dos poderes</label>
-    <textarea asp-for="Imaginario.LimitidosPoderes"></textarea>
+                <label>Descrição do ponto fraco</label>
+                <textarea asp-for="Imaginario.DescricaoPontoFraco"></textarea>
 
-    <label>Poder total</label>
-    <input asp-for="Imaginario.PoderTotal" type="number" step="0.01" />
+                <label>Morte</label>
+                <textarea asp-for="Imaginario.Morte"></textarea>
 
-    <label>Descrição dos poderes</label>
-    <textarea asp-for="Imaginario.DescricaodosPoderes"></textarea>
+                <label>Descrição da morte</label>
+                <textarea asp-for="Imaginario.DescricaoMorte"></textarea>
 
-    <h2>Informações de criação</h2>
+                <button type="button" class="botao-livro" data-prev-page>
+                    ← Página anterior
+                </button>
 
-    <label>Nome do criador</label>
-    <input asp-for="Imaginario.NomedoCriador" />
+                <button type="button" class="botao-livro" data-next-page>
+                    Próxima página →
+                </button>
 
-    <label>Data de criação</label>
-    <input asp-for="Imaginario.DatadeCriacao" type="number" />
+            </div>
 
-    <label>Mundo em que se passa</label>
-    <input asp-for="Imaginario.MundoemQuesePassar" />
+            <div class="folha-form">
 
-    <h2>Imagens</h2>
+                <h2>Poderes</h2>
 
-    <label>Imagem principal</label>
-    <input type="file" asp-for="ImagemPrincipal" accept="image/*" />
+                <label>Poder de ataque</label>
+                <input asp-for="Imaginario.PoderdeAtaque" type="number" step="0.01" />
 
-    <label>Galeria de imagens</label>
-    <input type="file" asp-for="Arquivos" accept="image/*" multiple />
+                <label>Poder de defesa</label>
+                <input asp-for="Imaginario.PoderdeDefesa" type="number" step="0.01" />
 
-    <br /><br />
+                <label>Poder de velocidade</label>
+                <input asp-for="Imaginario.PoderdeVelocidade" type="number" step="0.01" />
 
-    <button type="submit">Cadastrar Imaginário</button>
+                <label>Tipo de poderes</label>
+                <textarea asp-for="Imaginario.TipodePoderes"></textarea>
 
-</form>
+                <label>Limitações dos poderes</label>
+                <textarea asp-for="Imaginario.LimitidosPoderes"></textarea>
 
+                <label>Poder total</label>
+                <input asp-for="Imaginario.PoderTotal" type="number" step="0.01" />
 
+                <label>Descrição dos poderes</label>
+                <textarea asp-for="Imaginario.DescricaodosPoderes"></textarea>
 
+                <button type="button" class="botao-livro" data-prev-page>
+                    ← Página anterior
+                </button>
 
+                <button type="button" class="botao-livro" data-next-page>
+                    Próxima página →
+                </button>
 
+            </div>
 
+            <div class="folha-form">
 
+                <h2>Informações de criação</h2>
 
+                <label>Nome do criador</label>
+                <input asp-for="Imaginario.NomedoCriador" />
 
+                <label>Data de criação</label>
+                <input asp-for="Imaginario.DatadeCriacao" type="number" />
 
+                <label>Mundo em que se passa</label>
+                <input asp-for="Imaginario.MundoemQuesePassar" />
 
+                <h2>Imagens</h2>
 
+                <label>Imagem principal</label>
+                <input type="file" asp-for="ImagemPrincipal" accept="image/*" />
+
+                <label>Galeria de imagens</label>
+                <input type="file" asp-for="Arquivos" accept="image/*" multiple />
+
+                <br /><br />
+
+                <button type="button" class="botao-livro" data-prev-page>
+                    ← Página anterior
+                </button>
+
+                <button type="submit" class="botao-livro">
+                    Cadastrar Imaginário
+                </button>
+
+            </div>
+
+        </form>
+    </div>
+
+</div>
 

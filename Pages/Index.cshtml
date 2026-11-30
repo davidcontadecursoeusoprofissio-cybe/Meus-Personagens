@@ -3,55 +3,89 @@
 
 
 
+
+
 @page
 @model tccReladorioDeCriacao.Pages.IndexModel
 
-<h1>Meu Imaginário</h1>
+<div class="capa-container">
 
-<div class="galeria">
+    <div class="capa-livro" id="capaLivro">
+        <div class="capa-titulo">
+            <h1>MEU IMAGINÁRIO</h1>
+            <p>Livro de criação e histórias</p>
+            <span>✦ ✦ ✦</span>
+            <button type="button" class="botao-abrir" id="abrirLivro">
+                Abrir livro
+            </button>
+        </div>
+    </div>
 
-    @foreach (var imaginario in Model.Imaginarios)
-    {
-        <div class="card">
+    <div class="livro-aberto" id="livroAberto">
 
-            <a asp-page="/Detalhes" asp-route-id="@imaginario.Id">
+        <div class="pagina pagina-esquerda">
+            <h1>Meu Imaginário</h1>
+            <p>Um universo de personagens, histórias e criações.</p>
 
-                @if (!string.IsNullOrEmpty(imaginario.Imagem))
-                {
-                    <img src="@imaginario.Imagem"
-                         alt="@imaginario.Nome"
-                         style="width:250px; height:250px; object-fit:cover;" />
-                }
-                else
-                {
-                    <div>Sem imagem</div>
-                }
+            <hr />
 
-                <h2>@imaginario.Nome</h2>
+            <h2>Índice</h2>
 
+            <p>Personagens cadastrados: @Model.Imaginarios.Count</p>
+
+            <a asp-page="/Cadastro" class="botao-livro">
+                + Criar personagem
             </a>
+        </div>
 
-            <p>Número: @imaginario.numero</p>
+        <div class="pagina pagina-direita">
 
-            <form method="post" asp-page-handler="Deletar">
-                <input type="hidden" name="id" value="@imaginario.Id" />
+            <h2>Personagens</h2>
 
-                <button type="submit"
-                        onclick="return confirm('Deseja realmente apagar este personagem?')">
-                    Apagar
-                </button>
-            </form>
+            @foreach (var imaginario in Model.Imaginarios)
+            {
+                <div class="personagem-card">
+
+                    <a asp-page="/Detalhes"
+                       asp-route-id="@imaginario.Id"
+                       data-page-turn>
+
+                        @if (!string.IsNullOrEmpty(imaginario.Imagem))
+                        {
+                            <img src="@imaginario.Imagem"
+                                 alt="@imaginario.Nome" />
+                        }
+                        else
+                        {
+                            <div class="sem-imagem">Sem imagem</div>
+                        }
+
+                        <h3>@imaginario.Nome</h3>
+                    </a>
+
+                    <p>Número: @imaginario.numero</p>
+
+                    <form method="post" asp-page-handler="Deletar"
+                          data-page-turn-submit>
+                        <input type="hidden" name="id"
+                               value="@imaginario.Id" />
+
+                        <button type="submit"
+                                onclick="return confirm('Deseja realmente apagar este personagem?')">
+                            Apagar
+                        </button>
+                    </form>
+
+                </div>
+            }
+
+            @if (!Model.Imaginarios.Any())
+            {
+                <p>Seu livro ainda não possui personagens.</p>
+            }
 
         </div>
-    }
+
+    </div>
 
 </div>
-
-
-
-
-
-
-
-
-

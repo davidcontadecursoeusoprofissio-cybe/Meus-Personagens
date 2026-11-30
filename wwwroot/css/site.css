@@ -1,22 +1,332 @@
-html {
-  font-size: 14px;
+CSS — aparência completa do livro 
+
+/* =================================
+   CAPA DO LIVRO
+================================= */
+
+.capa-container {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1800px;
+    padding: 30px;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+.capa-livro {
+    width: 420px;
+    max-width: 90%;
+    min-height: 570px;
+    background: linear-gradient(120deg, #422313, #754626, #382014);
+    border: 8px solid #29170e;
+    border-radius: 12px 25px 25px 12px;
+    box-shadow: 15px 20px 35px #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 1s, opacity 1s;
+    transform-origin: left center;
+    position: relative;
+    z-index: 2;
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+.capa-titulo {
+    text-align: center;
+    color: #e8c88d;
+    padding: 30px;
 }
 
-html {
-  position: relative;
-  min-height: 100%;
+.capa-titulo h1 {
+    font-family: Georgia, serif;
+    font-size: 35px;
+    letter-spacing: 3px;
 }
 
-body {
-  margin-bottom: 60px;
+.capa-titulo p {
+    margin-top: 20px;
+    font-style: italic;
+}
+
+.capa-titulo span {
+    display: block;
+    margin: 35px;
+}
+
+.botao-abrir {
+    padding: 13px 30px;
+    background: #b58a4b;
+    color: #28170d;
+    border: 1px solid #e8c88d;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.botao-abrir:hover {
+    background: #e8c88d;
+}
+
+.capa-aberta {
+    transform: rotateY(-160deg);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* =================================
+   LIVRO ABERTO
+================================= */
+
+.livro-aberto {
+    display: none;
+    width: 100%;
+    max-width: 1100px;
+    min-height: 650px;
+    background: #432616;
+    padding: 14px;
+    border-radius: 10px;
+    box-shadow: 0 20px 40px #000;
+    perspective: 1800px;
+}
+
+.livro-aberto.livro-visivel {
+    display: flex;
+    animation: abrirMiolo 1s ease;
+}
+
+@keyframes abrirMiolo {
+    from {
+        opacity: 0;
+        transform: rotateY(-40deg) scale(.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotateY(0) scale(1);
+    }
+}
+
+/* =================================
+   FOLHAS
+================================= */
+
+.pagina {
+    width: 50%;
+    min-height: 620px;
+    padding: 35px;
+    box-sizing: border-box;
+    background: #f1dfb9;
+    color: #382719;
+    box-shadow: inset 0 0 25px #b99b6c;
+    overflow-wrap: break-word;
+}
+
+.pagina-esquerda {
+    border-right: 2px solid #b99b6c;
+    border-radius: 7px 0 0 7px;
+}
+
+.pagina-direita {
+    border-radius: 0 7px 7px 0;
+}
+
+/* =================================
+   PERSONAGENS
+================================= */
+
+.personagem-card {
+    padding: 15px;
+    margin: 15px 0;
+    border-bottom: 1px solid #b99b6c;
+    text-align: center;
+}
+
+.personagem-card img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 4px solid #b99b6c;
+}
+
+.personagem-card a {
+    color: #57351e;
+    text-decoration: none;
+}
+
+.sem-imagem {
+    padding: 40px;
+    background: #dfcba5;
+}
+
+/* =================================
+   FORMULÁRIO EM FOLHAS
+================================= */
+
+.livro-container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 15px;
+    background: #432616;
+    border-radius: 10px;
+    box-shadow: 0 20px 40px #000;
+    perspective: 1800px;
+}
+
+.livro-container .livro {
+    background: #f1dfb9;
+    min-height: 650px;
+    padding: 35px;
+    color: #382719;
+    position: relative;
+    overflow: hidden;
+}
+
+.folha-form {
+    display: none;
+    transform-origin: left center;
+    backface-visibility: hidden;
+}
+
+.folha-form.ativa {
+    display: block;
+}
+
+.folha-form.saindo {
+    display: block;
+    animation: folhaSaindo .35s ease forwards;
+}
+
+.folha-form.entrando {
+    animation: folhaEntrando .7s ease;
+}
+
+@keyframes folhaSaindo {
+    to {
+        transform: rotateY(-90deg);
+        opacity: 0;
+    }
+}
+
+@keyframes folhaEntrando {
+    from {
+        transform: rotateY(90deg);
+        opacity: 0;
+    }
+
+    to {
+        transform: rotateY(0);
+        opacity: 1;
+    }
+}
+
+/* =================================
+   DETALHES DO PERSONAGEM
+================================= */
+
+.livro-detalhes {
+    display: flex;
+    padding: 0 !important;
+    background: #f1dfb9 !important;
+}
+
+.livro-detalhes .pagina {
+    overflow-y: auto;
+}
+
+.livro-detalhes input,
+.livro-detalhes textarea {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+}
+
+/* =================================
+   BOTÕES
+================================= */
+
+.botao-livro {
+    background: #59351e;
+    color: #fff0cc;
+    border: 1px solid #a47b46;
+    padding: 12px 20px;
+    margin: 8px 4px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.botao-livro:hover {
+    background: #80512c;
+}
+
+/* =================================
+   TRANSIÇÃO ENTRE PÁGINAS
+================================= */
+
+body.virada-saindo::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 0, 0, .55)
+    );
+    animation: sombraVirada .65s ease;
+}
+
+@keyframes sombraVirada {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.pagina-entrada {
+    animation: entradaPagina .8s ease;
+}
+
+@keyframes entradaPagina {
+    from {
+        transform: rotateY(80deg);
+        opacity: 0;
+    }
+
+    to {
+        transform: rotateY(0);
+        opacity: 1;
+    }
+}
+
+/* =================================
+   CELULAR
+================================= */
+
+@media (max-width: 768px) {
+
+    .livro-aberto,
+    .livro-detalhes {
+        flex-direction: column;
+    }
+
+    .pagina {
+        width: 100%;
+        min-height: auto;
+        padding: 20px;
+    }
+
+    .pagina-esquerda {
+        border-right: none;
+        border-bottom: 2px solid #b99b6c;
+    }
+
+    .livro-container .livro {
+        padding: 20px;
+    }
+
+    .capa-livro {
+        min-height: 450px;
+    }
 }
