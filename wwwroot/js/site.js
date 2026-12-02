@@ -4,6 +4,8 @@
 // Write your JavaScript code.
 
 
+
+
 document.addEventListener("DOMContentLoaded", function () {
 
     // ABRIR A CAPA DO LIVRO
@@ -11,7 +13,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const capaLivro = document.getElementById("capaLivro");
     const livroAberto = document.getElementById("livroAberto");
 
-    if (abrirLivro) {
+    if (abrirLivro && capaLivro && livroAberto) {
         abrirLivro.addEventListener("click", function () {
             capaLivro.classList.add("capa-aberta");
 
@@ -21,118 +23,93 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // VIRAR AS PÁGINAS DO CADASTRO
-    const folhas = document.querySelectorAll(".folha-form");
+    // NAVEGAÇÃO DAS FOLHAS DO CADASTRO
+    const folhas = document.querySelectorAll(".livro-cadastro .folha-form");
 
-    let paginaAtual = 0;
+    if (folhas.length > 0) {
+        let paginaAtual = 0;
 
-    function mostrarPagina(indice, direcao) {
+        function mostrarPagina(indice) {
+            folhas.forEach(function (folha, i) {
+                folha.classList.remove("ativa", "entrando", "saindo");
 
-        if (indice < 0 || indice >= folhas.length) {
-            return;
-        }
-
-        const paginaAntiga = folhas[paginaAtual];
-
-        paginaAntiga.classList.remove("ativa");
-        paginaAntiga.classList.add("saindo");
-
-        setTimeout(function () {
-            paginaAntiga.classList.remove("saindo");
+                if (i === indice) {
+                    folha.classList.add("ativa", "entrando");
+                }
+            });
 
             paginaAtual = indice;
+        }
 
-            folhas[paginaAtual].classList.add("ativa");
-            folhas[paginaAtual].classList.remove("saindo");
+        mostrarPagina(0);
 
-            folhas[paginaAtual].classList.add("entrando");
+        document.querySelectorAll("[data-next-page]").forEach(function (botao) {
+            botao.addEventListener("click", function () {
+                if (paginaAtual < folhas.length - 1) {
+                    mostrarPagina(paginaAtual + 1);
+                }
+            });
+        });
 
-            setTimeout(function () {
-                folhas[paginaAtual].classList.remove("entrando");
-            }, 700);
-
-        }, 350);
+        document.querySelectorAll("[data-prev-page]").forEach(function (botao) {
+            botao.addEventListener("click", function () {
+                if (paginaAtual > 0) {
+                    mostrarPagina(paginaAtual - 1);
+                }
+            });
+        });
     }
 
-    document.querySelectorAll("[data-next-page]").forEach(function (botao) {
-
-        botao.addEventListener("click", function () {
-            mostrarPagina(paginaAtual + 1, "frente");
+    // TRANSIÇÃO ENTRE PÁGINAS
+    document.querySelectorAll("[data-page-turn]").forEach(function (link) {
+        link.addEventListener("click", function () {
+            sessionStorage.setItem("virarPagina", "1");
+            document.body.classList.add("virada-saindo");
         });
-
     });
 
-    document.querySelectorAll("[data-prev-page]").forEach(function (botao) {
+    // ANIMAÇÃO AO ENVIAR FORMULÁRIO
+    document.querySelectorAll("form[data-page-turn-submit]").forEach(function (formulario) {
+        formulario.addEventListener("submit", function (event) {
 
-        botao.addEventListener("click", function () {
-            mostrarPagina(paginaAtual - 1, "volta");
-        });
-
-    });
-
-    // VIRADA AO NAVEGAR PARA OUTRA PÁGINA
-    document.querySelectorAll("a[data-page-turn]").forEach(function (link) {
-
-        link.addEventListener("click", function (evento) {
-
-            if (evento.ctrlKey || evento.metaKey || evento.shiftKey ||
-                evento.button !== 0) {
+            if (!formulario.checkValidity()) {
                 return;
             }
-
-            evento.preventDefault();
-
-            const destino = link.href;
-
-            sessionStorage.setItem("virarPagina", "1");
-
-            document.body.classList.add("virada-saindo");
-
-            setTimeout(function () {
-                window.location.href = destino;
-            }, 650);
-
-        });
-
-    });
-
-    // VIRADA AO SALVAR FORMULÁRIOS
-    document.querySelectorAll("form[data-page-turn-submit]").forEach(function (formulario) {
-
-        formulario.addEventListener("submit", function (evento) {
 
             if (formulario.dataset.enviando === "true") {
                 return;
             }
 
-            evento.preventDefault();
+            event.preventDefault();
 
             formulario.dataset.enviando = "true";
 
             sessionStorage.setItem("virarPagina", "1");
-
             document.body.classList.add("virada-saindo");
 
             setTimeout(function () {
-                HTMLFormElement.prototype.submit.call(formulario);
+                formulario.submit();
             }, 650);
-
         });
-
     });
 
-    // ANIMAÇÃO AO CHEGAR NA NOVA PÁGINA
+    // ANIMAÇÃO AO CHEGAR EM OUTRA PÁGINA
     if (sessionStorage.getItem("virarPagina") === "1") {
-
+        document.body.classList.add("pagina-entrada");
         sessionStorage.removeItem("virarPagina");
-
-        const livro = document.querySelector(
-            ".livro, .livro-aberto"
-        );
-
-        if (livro) {
-            livro.classList.add("pagina-entrada");
-        }
     }
 
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
