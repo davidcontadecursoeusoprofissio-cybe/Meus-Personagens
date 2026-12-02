@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "P9ZMC5fTNcE2y1mkSUtJV/0yQU687qU8Mbildi8Lrmo=",
+  "Hash": "syn2uCIC3ioi1Anih3cWB3ftfiZbLECflRFyO4gIwSc=",
   "Source": "tccReladorioDeCriacao",
   "BasePath": "_content/tccReladorioDeCriacao",
   "Mode": "Default",
@@ -186,6 +186,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\imagens\\49dae782-c4ee-43c6-a612-b0b4d67eb792.jpg"
+    },
+    {
+      "Identity": "C:\\Users\\CENTE\\tccReladorioDeCriacao\\wwwroot\\imagens\\50618184-640b-478f-8473-633e816fec4f.jpg",
+      "SourceId": "tccReladorioDeCriacao",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\CENTE\\tccReladorioDeCriacao\\wwwroot\\",
+      "BasePath": "_content/tccReladorioDeCriacao",
+      "RelativePath": "imagens/50618184-640b-478f-8473-633e816fec4f.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\imagens\\50618184-640b-478f-8473-633e816fec4f.jpg"
     },
     {
       "Identity": "C:\\Users\\CENTE\\tccReladorioDeCriacao\\wwwroot\\imagens\\55b4057e-f263-4c7a-b840-758132fd3e8c.jpg",
