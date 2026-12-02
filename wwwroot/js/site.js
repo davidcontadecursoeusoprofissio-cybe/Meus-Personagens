@@ -6,6 +6,7 @@
 
 
 
+
 document.addEventListener("DOMContentLoaded", function () {
 
     // ABRIR A CAPA DO LIVRO
@@ -23,8 +24,8 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // NAVEGAÇÃO DAS FOLHAS DO CADASTRO
-    const folhas = document.querySelectorAll(".livro-cadastro .folha-form");
+    // VIRAR AS FOLHAS DO CADASTRO
+    const folhas = document.querySelectorAll(".folha-form");
 
     if (folhas.length > 0) {
         let paginaAtual = 0;
@@ -71,18 +72,11 @@ document.addEventListener("DOMContentLoaded", function () {
     // ANIMAÇÃO AO ENVIAR FORMULÁRIO
     document.querySelectorAll("form[data-page-turn-submit]").forEach(function (formulario) {
         formulario.addEventListener("submit", function (event) {
-
             if (!formulario.checkValidity()) {
                 return;
             }
 
-            if (formulario.dataset.enviando === "true") {
-                return;
-            }
-
             event.preventDefault();
-
-            formulario.dataset.enviando = "true";
 
             sessionStorage.setItem("virarPagina", "1");
             document.body.classList.add("virada-saindo");
@@ -100,14 +94,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
-
-
-
-
-
-
-
-
 
 
 

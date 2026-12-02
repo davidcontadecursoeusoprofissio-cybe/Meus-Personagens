@@ -1,32 +1,154 @@
 
  
 
-/* REMOVE O VISUAL AZUL DO BOOTSTRAP */
 
-.btn-primary {
-    background: #59351e !important;
-    border: 1px solid #a47b46 !important;
-    color: #fff0cc !important;
+
+/* =========================================
+   ESTILO DE PERGAMINHO E CARTAS ANTIGAS
+========================================= */
+
+body {
+    background: radial-gradient(circle, #6b452d, #24150d);
+    color: #3b2818;
+    font-family: Georgia, 'Times New Roman', serif;
 }
 
-.btn-primary:hover {
-    background: #80512c !important;
-    color: #fff0cc !important;
+/* CARTAS DOS PERSONAGENS */
+
+.cartas-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 30px;
+    padding: 30px;
+    max-width: 1200px;
+    margin: auto;
 }
 
-.nav-pills .nav-link.active,
-.nav-pills .show > .nav-link {
-    background: #59351e !important;
-    border-color: #a47b46 !important;
-    color: #fff0cc !important;
+.carta-personagem {
+    background: linear-gradient(145deg, #f5e6c5, #d8bd8c);
+    border: 8px double #79552f;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 5px 8px 15px rgba(0, 0, 0, .6);
+    transition: .4s;
+    position: relative;
 }
 
-/* FOLHAS DO CADASTRO */
-
-.livro-cadastro .folha-form {
-    display: none !important;
+.carta-personagem:hover {
+    transform: translateY(-8px) rotate(-1deg);
+    box-shadow: 8px 12px 20px rgba(0, 0, 0, .7);
 }
 
-.livro-cadastro .folha-form.ativa {
-    display: block !important;
+.carta-moldura {
+    border: 3px solid #9b7445;
+    padding: 8px;
+    background: #e8d4aa;
+}
+
+.carta-personagem img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border: 3px solid #79552f;
+}
+
+.carta-nome {
+    font-size: 23px;
+    font-weight: bold;
+    color: #57351e;
+    margin-top: 15px;
+    border-bottom: 2px solid #9b7445;
+    padding-bottom: 10px;
+}
+
+.carta-personagem a {
+    color: #57351e;
+    text-decoration: none;
+}
+
+/* PERGAMINHO */
+
+.pergaminho {
+    background: linear-gradient(135deg, #f5e6c5, #dfc69a);
+    border: 8px double #79552f;
+    padding: 30px;
+    color: #3b2818;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .5);
+}
+
+/* LIVRO DE CADASTRO */
+
+.livro-cadastro {
+    background: #e8d4aa;
+    border: 12px solid #57351e;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, .6);
+}
+
+/* DETALHES DO PERSONAGEM */
+
+.livro-detalhes {
+    background: linear-gradient(135deg, #f5e6c5, #dfc69a);
+    border: 10px double #79552f;
+    padding: 25px;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, .6);
+}
+
+/* TÍTULOS */
+
+.livro-cadastro h1,
+.livro-detalhes h1,
+.pergaminho h1 {
+    color: #57351e;
+    font-family: Georgia, serif;
+    border-bottom: 2px solid #9b7445;
+    padding-bottom: 12px;
+}
+
+/* CAMPOS */
+
+.livro-cadastro input,
+.livro-cadastro textarea,
+.livro-cadastro select {
+    background: #fff4dc;
+    border: 1px solid #9b7445;
+    border-radius: 5px;
+    padding: 11px;
+    color: #3b2818;
+}
+
+/* BOTÕES */
+
+.livro-cadastro button,
+.livro-detalhes button {
+    background: #684326;
+    color: #f5e6c5;
+    border: 2px solid #a47b46;
+    padding: 12px 22px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: Georgia, serif;
+    transition: .3s;
+}
+
+.livro-cadastro button:hover,
+.livro-detalhes button:hover {
+    background: #8a5b32;
+}
+
+/* CELULAR */
+
+@media (max-width: 768px) {
+    .cartas-container {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .livro-cadastro,
+    .livro-detalhes,
+    .pergaminho {
+        padding: 15px;
+    }
 }
