@@ -3,40 +3,54 @@
 
 
 
+
 @page "{id:int}"
 @model tccReladorioDeCriacao.Pages.DetalhesModel
 
 @if (Model.Imaginario != null)
 {
-    <div class="livro-container">
+    <div class="livro-container detalhes-antigos">
+
         <div class="livro livro-detalhes">
 
             <!-- PÁGINA ESQUERDA -->
             <div class="pagina pagina-esquerda">
 
+                <span class="selo-antigo">✦ ARQUIVO DE PERSONAGEM ✦</span>
+
                 <h1>@Model.Imaginario.Nome</h1>
 
-                <h2>Imagem principal</h2>
+                <p class="numero-personagem">
+                    Registro Nº @Model.Imaginario.numero
+                </p>
+
+                <h2>Retrato principal</h2>
 
                 @if (!string.IsNullOrEmpty(Model.Imaginario.Imagem))
                 {
-                    <img src="@Model.Imaginario.Imagem"
-                         alt="@Model.Imaginario.Nome"
-                         style="width:250px; height:250px; object-fit:cover;" />
+                    <div class="retrato-antigo">
+                        <img src="@Model.Imaginario.Imagem"
+                             alt="@Model.Imaginario.Nome" />
+                    </div>
                 }
+                else
+                {
+                    <p>Este personagem não possui retrato.</p>
+                }
+
+                <hr />
 
                 <h2>Galeria de imagens</h2>
 
-                <div>
+                <div class="galeria-antiga">
+
                     @foreach (var imagem in Model.Imaginario.Imagens)
                     {
-                        <div style="display:inline-block; margin:10px;">
+                        <div class="imagem-antiga">
 
                             <img src="@imagem.CaminhoImagem"
-                                 alt="Imagem de @Model.Imaginario.Nome"
-                                 style="width:140px; height:140px; object-fit:cover;" />
+                                 alt="Imagem de @Model.Imaginario.Nome" />
 
-                            <!-- SUBSTITUIR IMAGEM -->
                             <form method="post"
                                   asp-page-handler="EditarImagem"
                                   enctype="multipart/form-data">
@@ -50,29 +64,29 @@
                                        required />
 
                                 <button type="submit" class="botao-livro">
-                                    Substituir imagem
+                                    Substituir
                                 </button>
                             </form>
 
-                            <!-- APAGAR IMAGEM -->
-                            <form method="post" asp-page-handler="DeletarImagem">
+                            <form method="post"
+                                  asp-page-handler="DeletarImagem">
 
                                 <input type="hidden" name="Id" value="@Model.Id" />
                                 <input type="hidden" name="ImagemId" value="@imagem.Id" />
 
-                                <button type="submit" class="botao-livro">
+                                <button type="submit" class="botao-apagar">
                                     Apagar imagem
                                 </button>
                             </form>
 
                         </div>
                     }
+
                 </div>
 
                 <hr />
 
-                <!-- ADICIONAR IMAGENS -->
-                <h2>Adicionar imagens à galeria</h2>
+                <h2>Adicionar imagens</h2>
 
                 <form method="post"
                       asp-page-handler="AdicionarImagens"
@@ -86,14 +100,13 @@
                            multiple />
 
                     <button type="submit" class="botao-livro">
-                        Adicionar imagens
+                        Adicionar à galeria
                     </button>
                 </form>
 
                 <hr />
 
-                <!-- ALTERAR IMAGEM PRINCIPAL -->
-                <h2>Alterar imagem principal</h2>
+                <h2>Alterar retrato principal</h2>
 
                 <form method="post"
                       asp-page-handler="AtualizarImagemPrincipal"
@@ -106,7 +119,7 @@
                            accept="image/*" />
 
                     <button type="submit" class="botao-livro">
-                        Alterar imagem principal
+                        Alterar retrato
                     </button>
                 </form>
 
@@ -115,55 +128,123 @@
             <!-- PÁGINA DIREITA -->
             <div class="pagina pagina-direita">
 
-                <h1>Informações completas</h1>
+                <span class="selo-antigo">✦ REGISTRO COMPLETO ✦</span>
+
+                <h1>Informações do personagem</h1>
+
+                <h2>Identificação</h2>
 
                 <p><strong>Número:</strong> @Model.Imaginario.numero</p>
-
                 <p><strong>Nome:</strong> @Model.Imaginario.Nome</p>
 
+                <hr />
+
+                <h2>Informações físicas</h2>
+
                 <p><strong>Altura:</strong> @Model.Imaginario.Altura</p>
-
                 <p><strong>Idade:</strong> @Model.Imaginario.Idade</p>
-
                 <p><strong>Ano:</strong> @Model.Imaginario.Ano</p>
+
+                <h3>Atributos</h3>
+
+                <p><strong>Inteligência:</strong> @Model.Imaginario.Inteligencia</p>
+                <p><strong>Força:</strong> @Model.Imaginario.Força</p>
+                <p><strong>Velocidade:</strong> @Model.Imaginario.Velocidade</p>
+                <p><strong>Defesa:</strong> @Model.Imaginario.Defesa</p>
+                <p><strong>Poder:</strong> @Model.Imaginario.Poder</p>
+
+                <p><strong>Descrição dos pontos físicos:</strong></p>
+                <p>@Model.Imaginario.DescricaodosPontosFisicos</p>
+
+                <hr />
+
+                <h2>Localização</h2>
 
                 <p><strong>Local:</strong> @Model.Imaginario.Local</p>
 
-                <h2>Descrição do local</h2>
+                <p><strong>Descrição do local:</strong></p>
                 <p>@Model.Imaginario.DescricaoLocal</p>
 
-                <h2>Descrição</h2>
+                <hr />
+
+                <h2>História</h2>
+
+                <p><strong>Descrição:</strong></p>
                 <p>@Model.Imaginario.Descricao</p>
 
-                <h2>Contexto histórico</h2>
+                <p><strong>Contexto histórico:</strong></p>
                 <p>@Model.Imaginario.ContextoHistorico</p>
 
+                <p><strong>Descrição do contexto:</strong></p>
                 <p>@Model.Imaginario.DescricaContexto</p>
 
+                <hr />
+
                 <h2>Ponto fraco</h2>
+
+                <p><strong>Ponto fraco:</strong></p>
                 <p>@Model.Imaginario.PontoFraco</p>
 
+                <p><strong>Descrição:</strong></p>
                 <p>@Model.Imaginario.DescricaoPontoFraco</p>
 
+                <hr />
+
                 <h2>Morte</h2>
+
+                <p><strong>Morte:</strong></p>
                 <p>@Model.Imaginario.Morte</p>
 
+                <p><strong>Descrição da morte:</strong></p>
                 <p>@Model.Imaginario.DescricaoMorte</p>
 
-                <h2>Atributos</h2>
+                <hr />
 
-                <p><strong>Inteligência:</strong> @Model.Imaginario.Inteligencia</p>
+                <h2>Poderes</h2>
 
-                <p><strong>Força:</strong> @Model.Imaginario.Força</p>
+                <p><strong>Poder de ataque:</strong> @Model.Imaginario.PoderdeAtaque</p>
+                <p><strong>Poder de defesa:</strong> @Model.Imaginario.PoderdeDefesa</p>
+                <p><strong>Poder de velocidade:</strong> @Model.Imaginario.PoderdeVelocidade</p>
 
-                <p><strong>Velocidade:</strong> @Model.Imaginario.Velocidade</p>
+                <p><strong>Tipo de poderes:</strong></p>
+                <p>@Model.Imaginario.TipodePoderes</p>
 
-                <p><strong>Defesa:</strong> @Model.Imaginario.Defesa</p>
+                <p><strong>Limitações dos poderes:</strong></p>
+                <p>@Model.Imaginario.LimitidosPoderes</p>
 
-                <p><strong>Poder:</strong> @Model.Imaginario.Poder</p>
+                <p><strong>Poder total:</strong> @Model.Imaginario.PoderTotal</p>
+
+                <p><strong>Descrição dos poderes:</strong></p>
+                <p>@Model.Imaginario.DescricaodosPoderes</p>
+
+                <hr />
+
+                <h2>Informações de criação</h2>
+
+                <p><strong>Criador:</strong> @Model.Imaginario.NomedoCriador</p>
+                <p><strong>Data de criação:</strong> @Model.Imaginario.DatadeCriacao</p>
+                <p><strong>Mundo:</strong> @Model.Imaginario.MundoemQuesePassar</p>
+
+                <hr />
+
+                <a asp-page="/Index" class="botao-livro">
+                    ← Voltar ao livro
+                </a>
 
             </div>
 
+        </div>
+
+    </div>
+}
+else
+{
+    <div class="livro-container">
+        <div class="livro">
+            <h1>Personagem não encontrado</h1>
+            <a asp-page="/Index" class="botao-livro">
+                Voltar ao início
+            </a>
         </div>
     </div>
 }

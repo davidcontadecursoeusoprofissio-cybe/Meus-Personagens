@@ -2,20 +2,27 @@
 
 
 
+
+
 @page
 @model CadastroModel
 
-<div class="livro-container">
+<div class="livro-container cadastro-antigo">
 
-    <div class="livro">
+    <div class="livro livro-cadastro">
+
         <form method="post"
               enctype="multipart/form-data"
               id="formCadastro"
               data-page-turn-submit>
 
+            <!-- PÁGINA 1 -->
             <div class="folha-form ativa">
 
+                <span class="selo-antigo">✦ REGISTRO DE CRIAÇÃO ✦</span>
+
                 <h1>Cadastrar Imaginário</h1>
+
                 <h2>Identificação</h2>
 
                 <label>Número</label>
@@ -54,15 +61,20 @@
                 <label>Descrição dos pontos físicos</label>
                 <textarea asp-for="Imaginario.DescricaodosPontosFisicos"></textarea>
 
-                <button type="button" class="botao-livro" data-next-page>
-                    Próxima página →
-                </button>
+                <div class="botoes-pagina">
+                    <button type="button" class="botao-livro" data-next-page>
+                        Próxima página →
+                    </button>
+                </div>
 
             </div>
 
+            <!-- PÁGINA 2 -->
             <div class="folha-form">
 
-                <h2>Localização</h2>
+                <span class="selo-antigo">✦ TERRAS E LOCALIZAÇÕES ✦</span>
+
+                <h1>Localização</h1>
 
                 <label>Local</label>
                 <input asp-for="Imaginario.Local" />
@@ -81,19 +93,26 @@
                 <label>Descrição do contexto</label>
                 <textarea asp-for="Imaginario.DescricaContexto"></textarea>
 
-                <button type="button" class="botao-livro" data-prev-page>
-                    ← Página anterior
-                </button>
+                <div class="botoes-pagina">
 
-                <button type="button" class="botao-livro" data-next-page>
-                    Próxima página →
-                </button>
+                    <button type="button" class="botao-livro" data-prev-page>
+                        ← Página anterior
+                    </button>
+
+                    <button type="button" class="botao-livro" data-next-page>
+                        Próxima página →
+                    </button>
+
+                </div>
 
             </div>
 
+            <!-- PÁGINA 3 -->
             <div class="folha-form">
 
-                <h2>Ponto fraco e morte</h2>
+                <span class="selo-antigo">✦ SEGREDOS E DESTINO ✦</span>
+
+                <h1>Ponto fraco e morte</h1>
 
                 <label>Ponto fraco</label>
                 <textarea asp-for="Imaginario.PontoFraco"></textarea>
@@ -107,19 +126,26 @@
                 <label>Descrição da morte</label>
                 <textarea asp-for="Imaginario.DescricaoMorte"></textarea>
 
-                <button type="button" class="botao-livro" data-prev-page>
-                    ← Página anterior
-                </button>
+                <div class="botoes-pagina">
 
-                <button type="button" class="botao-livro" data-next-page>
-                    Próxima página →
-                </button>
+                    <button type="button" class="botao-livro" data-prev-page>
+                        ← Página anterior
+                    </button>
+
+                    <button type="button" class="botao-livro" data-next-page>
+                        Próxima página →
+                    </button>
+
+                </div>
 
             </div>
 
+            <!-- PÁGINA 4 -->
             <div class="folha-form">
 
-                <h2>Poderes</h2>
+                <span class="selo-antigo">✦ HABILIDADES E PODERES ✦</span>
+
+                <h1>Poderes</h1>
 
                 <label>Poder de ataque</label>
                 <input asp-for="Imaginario.PoderdeAtaque" type="number" step="0.01" />
@@ -142,19 +168,26 @@
                 <label>Descrição dos poderes</label>
                 <textarea asp-for="Imaginario.DescricaodosPoderes"></textarea>
 
-                <button type="button" class="botao-livro" data-prev-page>
-                    ← Página anterior
-                </button>
+                <div class="botoes-pagina">
 
-                <button type="button" class="botao-livro" data-next-page>
-                    Próxima página →
-                </button>
+                    <button type="button" class="botao-livro" data-prev-page>
+                        ← Página anterior
+                    </button>
+
+                    <button type="button" class="botao-livro" data-next-page>
+                        Próxima página →
+                    </button>
+
+                </div>
 
             </div>
 
+            <!-- PÁGINA 5 -->
             <div class="folha-form">
 
-                <h2>Informações de criação</h2>
+                <span class="selo-antigo">✦ ORIGEM DA CRIAÇÃO ✦</span>
+
+                <h1>Informações de criação</h1>
 
                 <label>Nome do criador</label>
                 <input asp-for="Imaginario.NomedoCriador" />
@@ -165,28 +198,44 @@
                 <label>Mundo em que se passa</label>
                 <input asp-for="Imaginario.MundoemQuesePassar" />
 
-                <h2>Imagens</h2>
+                <h2>Imagens do personagem</h2>
 
                 <label>Imagem principal</label>
-                <input type="file" asp-for="ImagemPrincipal" accept="image/*" />
+                <input type="file"
+                       asp-for="ImagemPrincipal"
+                       accept="image/*" />
 
                 <label>Galeria de imagens</label>
-                <input type="file" asp-for="Arquivos" accept="image/*" multiple />
+                <input type="file"
+                       asp-for="Arquivos"
+                       accept="image/*"
+                       multiple />
 
-                <br /><br />
+                <p class="aviso-pergaminho">
+                    Escolha o retrato principal e outras imagens
+                    que farão parte da história deste personagem.
+                </p>
 
-                <button type="button" class="botao-livro" data-prev-page>
-                    ← Página anterior
-                </button>
+                <div class="botoes-pagina">
 
-                <button type="submit" class="botao-livro">
-                    Cadastrar Imaginário
-                </button>
+                    <button type="button" class="botao-livro" data-prev-page>
+                        ← Página anterior
+                    </button>
+
+                    <button type="submit" class="botao-livro botao-finalizar">
+                        ✦ Finalizar cadastro
+                    </button>
+
+                </div>
 
             </div>
 
         </form>
+
     </div>
 
 </div>
 
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

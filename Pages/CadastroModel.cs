@@ -3,11 +3,14 @@
 
 
 
+
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Hosting;
 using tccReladorioDeCriacao.Models;
 using tccReladorioDeCriacao.Data;
+using System.IO;
+using System.Linq;
 
 public class CadastroModel : PageModel
 {
@@ -37,6 +40,7 @@ public class CadastroModel : PageModel
 
     public async Task<IActionResult> OnPostAsync()
     {
+        // Verifica se o nome foi preenchido.
         if (string.IsNullOrWhiteSpace(Imaginario.Nome))
         {
             ModelState.AddModelError(
@@ -47,14 +51,17 @@ public class CadastroModel : PageModel
             return Page();
         }
 
+        // Caminho da pasta de imagens.
         string pasta = Path.Combine(
             _environment.ContentRootPath,
             "wwwroot",
             "imagens"
         );
 
+        // Cria a pasta caso ela não exista.
         Directory.CreateDirectory(pasta);
 
+        // Salva a imagem principal.
         if (ImagemPrincipal != null && ImagemPrincipal.Length > 0)
         {
             string extensao = Path.GetExtension(
@@ -83,8 +90,10 @@ public class CadastroModel : PageModel
             Imaginario.Imagem = "/imagens/" + nomeArquivo;
         }
 
+        // Adiciona o personagem ao banco de dados.
         _diario.Adicionar(Imaginario);
 
+        // Salva as imagens adicionais.
         foreach (var arquivo in Arquivos)
         {
             if (arquivo != null && arquivo.Length > 0)
@@ -116,6 +125,7 @@ public class CadastroModel : PageModel
             }
         }
 
+        // Depois de salvar tudo, volta para a página inicial.
         return RedirectToPage("/Index");
     }
 

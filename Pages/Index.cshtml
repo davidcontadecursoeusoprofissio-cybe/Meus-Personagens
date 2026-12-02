@@ -5,84 +5,136 @@
 
 
 
+
+
 @page
 @model tccReladorioDeCriacao.Pages.IndexModel
 
-<div class="capa-container">
+<div class="biblioteca-container">
 
-    <div class="capa-livro" id="capaLivro">
-        <div class="capa-titulo">
-            <h1>MEU IMAGINÁRIO</h1>
-            <p>Livro de criação e histórias</p>
-            <span>✦ ✦ ✦</span>
-            <button type="button" class="botao-abrir" id="abrirLivro">
-                Abrir livro
-            </button>
-        </div>
-    </div>
+    <div class="capa-container">
 
-    <div class="livro-aberto" id="livroAberto">
+        <div class="capa-livro" id="capaLivro">
+            <div class="capa-titulo">
+                <span class="ornamento">✦ ❖ ✦</span>
+                <h1>MEU IMAGINÁRIO</h1>
+                <p>Crônicas de um mundo desconhecido</p>
+                <span class="ornamento">✦ ✦ ✦</span>
 
-        <div class="pagina pagina-esquerda">
-            <h1>Meu Imaginário</h1>
-            <p>Um universo de personagens, histórias e criações.</p>
-
-            <hr />
-
-            <h2>Índice</h2>
-
-            <p>Personagens cadastrados: @Model.Imaginarios.Count</p>
-
-            <a asp-page="/Cadastro" class="botao-livro">
-                + Criar personagem
-            </a>
+                <button type="button" class="botao-abrir" id="abrirLivro">
+                    Abrir livro
+                </button>
+            </div>
         </div>
 
-        <div class="pagina pagina-direita">
+        <div class="livro-aberto" id="livroAberto">
 
-            <h2>Personagens</h2>
+            <div class="pagina pagina-esquerda">
+                <span class="selo-antigo">✦ MEU UNIVERSO ✦</span>
 
-            @foreach (var imaginario in Model.Imaginarios)
-            {
-                <div class="personagem-card">
+                <h1>Meu Imaginário</h1>
 
-                    <a asp-page="/Detalhes"
-                       asp-route-id="@imaginario.Id"
-                       data-page-turn>
+                <p>
+                    Neste livro estão guardadas as histórias,
+                    criaturas, personagens e mundos que nasceram
+                    da imaginação.
+                </p>
 
-                        @if (!string.IsNullOrEmpty(imaginario.Imagem))
-                        {
-                            <img src="@imaginario.Imagem"
-                                 alt="@imaginario.Nome" />
-                        }
-                        else
-                        {
-                            <div class="sem-imagem">Sem imagem</div>
-                        }
+                <hr />
 
-                        <h3>@imaginario.Nome</h3>
-                    </a>
+                <h2>Índice do livro</h2>
 
-                    <p>Número: @imaginario.numero</p>
+                <p>
+                    Personagens registrados:
+                    <strong>@Model.Imaginarios.Count</strong>
+                </p>
 
-                    <form method="post" asp-page-handler="Deletar"
-                          data-page-turn-submit>
-                        <input type="hidden" name="id"
-                               value="@imaginario.Id" />
+                <div class="decoracao-pagina">❦</div>
 
-                        <button type="submit"
-                                onclick="return confirm('Deseja realmente apagar este personagem?')">
-                            Apagar
-                        </button>
-                    </form>
+                <a asp-page="/Cadastro" class="botao-livro">
+                    ✦ Criar personagem
+                </a>
+            </div>
+
+            <div class="pagina pagina-direita">
+
+                <h2>Galeria de personagens</h2>
+
+                <p class="texto-antigo">
+                    Escolha uma carta para descobrir sua história.
+                </p>
+
+                <div class="cartas-container">
+
+                    @foreach (var imaginario in Model.Imaginarios)
+                    {
+                        <div class="carta-personagem">
+
+                            <a asp-page="/Detalhes"
+                               asp-route-id="@imaginario.Id"
+                               data-page-turn
+                               class="carta-link">
+
+                                <div class="carta-moldura">
+
+                                    <span class="carta-numero">
+                                        Nº @imaginario.numero
+                                    </span>
+
+                                    @if (!string.IsNullOrEmpty(imaginario.Imagem))
+                                    {
+                                        <img src="@imaginario.Imagem"
+                                             alt="@imaginario.Nome" />
+                                    }
+                                    else
+                                    {
+                                        <div class="carta-sem-imagem">
+                                            <span>✦</span>
+                                            <p>Imagem não disponível</p>
+                                        </div>
+                                    }
+
+                                    <div class="carta-nome">
+                                        @imaginario.Nome
+                                    </div>
+
+                                    <span class="carta-ornamento">❦</span>
+
+                                </div>
+
+                            </a>
+
+                            <form method="post"
+                                  asp-page-handler="Deletar"
+                                  data-page-turn-submit>
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@imaginario.Id" />
+
+                                <button type="submit"
+                                        class="botao-apagar"
+                                        onclick="return confirm('Deseja realmente apagar este personagem?')">
+                                    Apagar carta
+                                </button>
+
+                            </form>
+
+                        </div>
+                    }
 
                 </div>
-            }
 
-            @if (!Model.Imaginarios.Any())
-            {
-                <p>Seu livro ainda não possui personagens.</p>
-            }
+                @if (!Model.Imaginarios.Any())
+                {
+                    <div class="livro-vazio">
+                        <span>❦</span>
+                        <h3>Nenhuma história encontrada</h3>
+                        <p>Comece criando seu primeiro personagem.</p>
+                    </div>
+                }
+
+            </div>
 
         </div>
 

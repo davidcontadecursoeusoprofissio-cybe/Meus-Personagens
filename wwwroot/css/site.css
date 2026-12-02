@@ -1,588 +1,336 @@
 
-/* =================================
-   CONFIGURAÇÃO GERAL DO SITE
-================================= */
+ 
 
-* {
-    box-sizing: border-box;
-}
-
-html {
-    min-height: 100%;
-    position: relative;
-}
+/* =========================================
+   ESTILO DE PERGAMINHO E CARTAS ANTIGAS
+========================================= */
 
 body {
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-    background: linear-gradient(135deg, #24150d, #50321f, #2e1b10);
-    color: #382719;
-    font-family: Georgia, 'Times New Roman', serif;
+    background:
+        radial-gradient(ellipse at center, #65452c 0%, #24150d 100%);
+    background-attachment: fixed;
 }
 
-/* =================================
-   CONTAINER PRINCIPAL
-================================= */
+/* DETALHES DAS PÁGINAS */
 
-.container {
-    max-width: 100% !important;
-    padding-left: 20px;
-    padding-right: 20px;
+.livro-cadastro,
+.detalhes-antigos .livro {
+    background:
+        linear-gradient(90deg, #d9c49b, #f3e5c4 12%, #f1dfb9 90%, #d2bb90) !important;
+    border: 8px solid #382014;
+    box-shadow:
+        inset 0 0 35px rgba(99, 58, 25, .35),
+        0 15px 35px #000;
 }
 
-main {
-    width: 100%;
-    min-height: calc(100vh - 170px);
-    padding-top: 15px;
-    padding-bottom: 30px;
-}
-
-/* =================================
-   MENU / NAVBAR
-================================= */
-
-header {
-    width: 100%;
-}
-
-.navbar {
-    background: linear-gradient(120deg, #422313, #754626, #382014) !important;
-    border: none !important;
-    border-bottom: 5px solid #29170e !important;
-    padding: 15px 25px;
-    margin-bottom: 0 !important;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, .5);
-}
-
-.navbar .container {
-    max-width: 1200px !important;
-    margin: auto;
-}
-
-.navbar-brand {
-    color: #e8c88d !important;
+.livro-cadastro h1,
+.livro-cadastro h2,
+.livro-detalhes h1,
+.livro-detalhes h2,
+.livro-detalhes h3 {
     font-family: Georgia, serif;
-    font-size: 23px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    white-space: normal;
-    text-decoration: none;
-}
-
-.navbar-brand:hover {
-    color: #fff0cc !important;
-}
-
-.navbar-nav {
-    gap: 12px;
-}
-
-.navbar .nav-link {
-    color: #e8c88d !important;
-    font-size: 17px;
-    padding: 10px 18px !important;
-    border-radius: 5px;
-    transition: .3s;
-}
-
-.navbar .nav-link:hover {
-    background: #80512c;
-    color: #fff0cc !important;
-}
-
-.navbar-toggler {
-    border: 1px solid #e8c88d !important;
-}
-
-.navbar-toggler-icon {
-    filter: brightness(0) invert(1);
-}
-
-/* =================================
-   LINKS
-================================= */
-
-a {
-    color: #80512c;
-    transition: .3s;
-}
-
-a:hover {
-    color: #a47b46;
-}
-
-/* =================================
-   CAPA DO LIVRO
-================================= */
-
-.capa-container {
-    min-height: 85vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    perspective: 1800px;
-    padding: 30px;
-}
-
-.capa-livro {
-    width: 420px;
-    max-width: 90%;
-    min-height: 570px;
-    background: linear-gradient(120deg, #422313, #754626, #382014);
-    border: 8px solid #29170e;
-    border-radius: 12px 25px 25px 12px;
-    box-shadow: 15px 20px 35px #000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: transform 1s, opacity 1s;
-    transform-origin: left center;
-    position: relative;
-    z-index: 2;
-}
-
-.capa-titulo {
-    text-align: center;
-    color: #e8c88d;
-    padding: 30px;
-}
-
-.capa-titulo h1 {
-    font-family: Georgia, serif;
-    font-size: 35px;
-    letter-spacing: 3px;
-}
-
-.capa-titulo p {
-    margin-top: 20px;
-    font-style: italic;
-}
-
-.capa-titulo span {
-    display: block;
-    margin: 35px;
-}
-
-.botao-abrir {
-    padding: 13px 30px;
-    background: #b58a4b;
-    color: #28170d;
-    border: 1px solid #e8c88d;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.botao-abrir:hover {
-    background: #e8c88d;
-}
-
-.capa-aberta {
-    transform: rotateY(-160deg);
-    opacity: 0;
-    pointer-events: none;
-}
-
-/* =================================
-   LIVRO ABERTO
-================================= */
-
-.livro-aberto {
-    display: none;
-    width: 100%;
-    max-width: 1100px;
-    min-height: 650px;
-    background: #432616;
-    padding: 14px;
-    border-radius: 10px;
-    box-shadow: 0 20px 40px #000;
-    perspective: 1800px;
-    margin: 20px auto;
-}
-
-.livro-aberto.livro-visivel {
-    display: flex;
-    animation: abrirMiolo 1s ease;
-}
-
-@keyframes abrirMiolo {
-    from {
-        opacity: 0;
-        transform: rotateY(-40deg) scale(.9);
-    }
-
-    to {
-        opacity: 1;
-        transform: rotateY(0) scale(1);
-    }
-}
-
-/* =================================
-   PÁGINAS
-================================= */
-
-.pagina {
-    width: 50%;
-    min-height: 620px;
-    padding: 35px;
-    background: #f1dfb9;
-    color: #382719;
-    box-shadow: inset 0 0 25px #b99b6c;
-    overflow-wrap: break-word;
-}
-
-.pagina-esquerda {
-    border-right: 2px solid #b99b6c;
-    border-radius: 7px 0 0 7px;
-}
-
-.pagina-direita {
-    border-radius: 0 7px 7px 0;
-}
-
-.pagina h1,
-.pagina h2,
-.livro h1,
-.livro h2 {
-    color: #59351e;
-    font-family: Georgia, serif;
-}
-
-.pagina h1 {
-    border-bottom: 2px solid #b99b6c;
-    padding-bottom: 12px;
-}
-
-.pagina hr {
-    border-color: #b99b6c;
-    opacity: 1;
-}
-
-/* =================================
-   PERSONAGENS
-================================= */
-
-.personagem-card {
-    padding: 15px;
-    margin: 15px 0;
-    border-bottom: 1px solid #b99b6c;
-    text-align: center;
-}
-
-.personagem-card img {
-    width: 150px;
-    height: 150px;
-    object-fit: cover;
-    border: 4px solid #b99b6c;
-    border-radius: 5px;
-}
-
-.personagem-card a {
     color: #57351e;
-    text-decoration: none;
 }
 
-.personagem-card a:hover {
+.livro-cadastro h1,
+.livro-detalhes h1 {
+    text-align: center;
+    font-size: 32px;
+    border-bottom: 2px solid #a47b46;
+    padding-bottom: 18px;
+}
+
+.livro-cadastro h2 {
+    margin-top: 25px;
+    border-bottom: 1px solid #b99b6c;
+    padding-bottom: 8px;
+}
+
+.livro-cadastro label {
+    font-family: Georgia, serif;
+    letter-spacing: .4px;
+}
+
+/* ENFEITES ANTIGOS */
+
+.selo-antigo {
+    display: block;
+    text-align: center;
+    color: #936b37;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin: 15px 0 25px;
+}
+
+.decoracao-pagina {
+    text-align: center;
+    font-size: 55px;
     color: #a47b46;
+    margin: 40px 0;
 }
 
-.personagem-card h3 {
-    margin-top: 12px;
+.texto-antigo {
+    text-align: center;
+    font-style: italic;
+    color: #795638;
 }
 
-.sem-imagem {
-    padding: 40px;
-    background: #dfcba5;
-    border: 2px dashed #a47b46;
+/* =========================================
+   CARTAS DOS PERSONAGENS
+========================================= */
+
+.cartas-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 25px;
+    padding: 20px 5px;
 }
 
-/* =================================
-   FORMULÁRIO EM FOLHAS
-================================= */
-
-.livro-container {
-    width: 100%;
-    max-width: 1100px;
-    margin: 35px auto;
-    padding: 15px;
-    background: #432616;
-    border-radius: 10px;
-    box-shadow: 0 20px 40px #000;
-    perspective: 1800px;
+.carta-personagem {
+    background: #dfc69a;
+    padding: 9px;
+    border: 2px solid #79512c;
+    box-shadow: 3px 5px 12px rgba(40, 20, 5, .3);
+    text-align: center;
+    transition: .35s;
+    transform: rotate(-1deg);
 }
 
-.livro-container .livro {
-    background: #f1dfb9;
-    min-height: 650px;
-    padding: 35px;
-    color: #382719;
-    position: relative;
-    overflow: hidden;
+.carta-personagem:nth-child(even) {
+    transform: rotate(1.5deg);
 }
 
-.folha-form {
-    display: none;
-    transform-origin: left center;
-    backface-visibility: hidden;
+.carta-personagem:hover {
+    transform: translateY(-8px) rotate(0);
+    box-shadow: 0 12px 22px rgba(40, 20, 5, .45);
 }
 
-.folha-form.ativa {
-    display: block;
-}
-
-.folha-form.saindo {
-    display: block;
-    animation: folhaSaindo .35s ease forwards;
-}
-
-.folha-form.entrando {
-    animation: folhaEntrando .7s ease;
-}
-
-@keyframes folhaSaindo {
-    to {
-        transform: rotateY(-90deg);
-        opacity: 0;
-    }
-}
-
-@keyframes folhaEntrando {
-    from {
-        transform: rotateY(90deg);
-        opacity: 0;
-    }
-
-    to {
-        transform: rotateY(0);
-        opacity: 1;
-    }
-}
-
-/* =================================
-   CAMPOS DOS FORMULÁRIOS
-================================= */
-
-.livro-container label {
-    display: block;
-    margin-top: 15px;
-    margin-bottom: 6px;
-    font-weight: bold;
+.carta-link {
+    text-decoration: none;
     color: #59351e;
 }
 
-.livro-container input,
-.livro-container textarea,
-.livro-container select {
+.carta-moldura {
+    position: relative;
+    background:
+        linear-gradient(135deg, #f7e9c9, #d9bf8d);
+    border: 3px double #906b37;
+    padding: 12px;
+    min-height: 250px;
+}
+
+.carta-numero {
+    display: block;
+    text-align: left;
+    font-size: 12px;
+    color: #79512c;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.carta-moldura img {
     display: block;
     width: 100%;
-    padding: 11px;
-    margin-bottom: 12px;
-    border: 1px solid #b99b6c;
-    border-radius: 5px;
-    background: #fff8e9;
-    color: #382719;
+    height: 175px;
+    object-fit: cover;
+    border: 4px solid #9c7947;
+    filter: sepia(15%);
+}
+
+.carta-nome {
+    font-family: Georgia, serif;
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+.carta-ornamento {
+    display: block;
+    font-size: 22px;
+    color: #936b37;
+    margin-top: 5px;
+}
+
+.carta-sem-imagem {
+    height: 175px;
+    background: #cdb68b;
+    border: 4px solid #9c7947;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.carta-sem-imagem span {
+    font-size: 35px;
+}
+
+.carta-sem-imagem p {
+    font-size: 12px;
+}
+
+.botao-apagar {
+    background: #542c20;
+    color: #f3dfb6;
+    border: 1px solid #a47b46;
+    padding: 8px 15px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.botao-apagar:hover {
+    background: #813b2b;
+}
+
+/* LIVRO VAZIO */
+
+.livro-vazio {
+    text-align: center;
+    padding: 45px 10px;
+    color: #795638;
+}
+
+.livro-vazio span {
+    font-size: 50px;
+}
+
+.livro-vazio h3 {
     font-family: Georgia, serif;
 }
 
-.livro-container textarea {
-    min-height: 100px;
-    resize: vertical;
-}
-
-.livro-container input:focus,
-.livro-container textarea:focus,
-.livro-container select:focus {
-    outline: none;
-    border-color: #80512c;
-    box-shadow: 0 0 5px #b58a4b;
-}
-
-/* =================================
+/* =========================================
    DETALHES DO PERSONAGEM
-================================= */
-
-.livro-detalhes {
-    display: flex;
-    padding: 0 !important;
-    background: #f1dfb9 !important;
-}
+========================================= */
 
 .livro-detalhes .pagina {
-    overflow-y: auto;
+    background:
+        linear-gradient(90deg, #e0cca4, #f5e8c9 15%, #f1dfb9 85%, #dfc69c);
+    padding: 35px;
 }
 
-.livro-detalhes img {
-    max-width: 100%;
-    border: 4px solid #b99b6c;
-    border-radius: 5px;
+.livro-detalhes .pagina p {
+    line-height: 1.7;
+    overflow-wrap: anywhere;
 }
 
-.livro-detalhes input,
-.livro-detalhes textarea {
-    width: 100%;
-    box-sizing: border-box;
-    margin-bottom: 12px;
+.livro-detalhes .pagina h2 {
+    border-bottom: 1px solid #b99b6c;
+    padding-bottom: 8px;
+    margin-top: 25px;
 }
 
-/* =================================
-   BOTÕES
-================================= */
-
-.botao-livro,
-.personagem-card button,
-.personagem-card form button {
-    display: inline-block;
-    background: #59351e;
-    color: #fff0cc;
-    border: 1px solid #a47b46;
-    padding: 12px 20px;
-    margin: 8px 4px;
-    cursor: pointer;
-    border-radius: 5px;
-    text-decoration: none;
-    font-family: Georgia, serif;
+.livro-detalhes .pagina h3 {
+    margin-top: 18px;
 }
 
-.botao-livro:hover,
-.personagem-card button:hover {
-    background: #80512c;
-    color: #fff0cc;
-}
-
-.botao-livro:focus,
-button:focus {
-    outline-color: #b58a4b;
-}
-
-/* =================================
-   TRANSIÇÃO ENTRE PÁGINAS
-================================= */
-
-body.virada-saindo::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    pointer-events: none;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(0, 0, 0, .55)
-    );
-    animation: sombraVirada .65s ease;
-}
-
-@keyframes sombraVirada {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-.pagina-entrada {
-    animation: entradaPagina .8s ease;
-}
-
-@keyframes entradaPagina {
-    from {
-        transform: rotateY(80deg);
-        opacity: 0;
-    }
-
-    to {
-        transform: rotateY(0);
-        opacity: 1;
-    }
-}
-
-/* =================================
-   RODAPÉ
-================================= */
-
-footer.footer {
-    position: relative;
-    bottom: auto;
-    width: 100%;
-    min-height: 65px;
-    margin-top: 30px;
-    padding: 15px;
-    background: #29170e;
-    color: #e8c88d !important;
-    border-top: 3px solid #754626 !important;
+.numero-personagem {
     text-align: center;
-    white-space: normal;
-    line-height: 30px;
+    font-style: italic;
+    color: #80512c;
 }
 
-footer.footer a {
-    color: #e8c88d;
-    text-decoration: none;
+.retrato-antigo {
+    background: #d4bd91;
+    padding: 12px;
+    border: 3px double #906b37;
+    text-align: center;
+    max-width: 350px;
+    margin: 15px auto;
 }
 
-footer.footer a:hover {
-    color: #fff0cc;
+.retrato-antigo img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
 }
 
-/* =================================
-   CELULAR
-================================= */
+.galeria-antiga {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 15px;
+}
+
+.imagem-antiga {
+    background: #ddc69c;
+    padding: 8px;
+    border: 2px solid #9c7947;
+}
+
+.imagem-antiga img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+
+.imagem-antiga input {
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+.imagem-antiga button {
+    width: 100%;
+    margin: 4px 0;
+}
+
+/* =========================================
+   FORMULÁRIO
+========================================= */
+
+.livro-cadastro input,
+.livro-cadastro textarea {
+    background: rgba(255, 248, 233, .85);
+    border: 1px solid #b99b6c;
+    box-shadow: inset 0 1px 3px rgba(70, 40, 15, .08);
+}
+
+.livro-cadastro input:focus,
+.livro-cadastro textarea:focus {
+    background: #fff8e9;
+    border-color: #80512c;
+}
+
+.livro-cadastro .botao-livro {
+    margin-top: 20px;
+    box-shadow: 2px 3px 5px rgba(40, 20, 5, .2);
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
 
 @media (max-width: 768px) {
 
-    main {
-        min-height: auto;
+    .cartas-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
     }
 
-    .livro-aberto,
-    .livro-detalhes {
-        flex-direction: column;
+    .carta-moldura {
+        padding: 7px;
     }
 
-    .pagina {
-        width: 100%;
-        min-height: auto;
-        padding: 20px;
+    .carta-moldura img,
+    .carta-sem-imagem {
+        height: 130px;
     }
 
-    .pagina-esquerda {
-        border-right: none;
-        border-bottom: 2px solid #b99b6c;
-    }
-
-    .livro-container {
-        margin: 15px auto;
-        padding: 8px;
-    }
-
-    .livro-container .livro {
-        padding: 20px;
-    }
-
-    .capa-container {
-        min-height: 75vh;
-        padding: 15px;
-    }
-
-    .capa-livro {
-        min-height: 450px;
-    }
-
-    .capa-titulo h1 {
-        font-size: 27px;
-    }
-
-    .navbar-brand {
-        font-size: 18px;
-    }
-
-    .livro-aberto {
-        padding: 8px;
+    .carta-nome {
+        font-size: 15px;
     }
 
     .livro-detalhes .pagina {
-        overflow-y: visible;
+        padding: 20px;
+    }
+
+    .livro-cadastro {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 380px) {
+    .cartas-container {
+        grid-template-columns: 1fr;
     }
 }
