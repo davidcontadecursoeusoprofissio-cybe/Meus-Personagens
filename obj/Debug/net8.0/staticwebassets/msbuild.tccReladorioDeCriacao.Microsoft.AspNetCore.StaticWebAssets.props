@@ -208,6 +208,22 @@
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\imagens\892a2c3d-5a9f-4660-ab2b-42a49f6e2ae2.jpg))</OriginalItemSpec>
     </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\imagens\8b9c1dff-03e9-4b7b-95d1-f47e7d10780a.jpg))">
+      <SourceType>Package</SourceType>
+      <SourceId>tccReladorioDeCriacao</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/tccReladorioDeCriacao</BasePath>
+      <RelativePath>imagens/8b9c1dff-03e9-4b7b-95d1-f47e7d10780a.jpg</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\imagens\8b9c1dff-03e9-4b7b-95d1-f47e7d10780a.jpg))</OriginalItemSpec>
+    </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\staticwebassets\imagens\94847a92-55bb-4371-b086-4fc1b87f7a6e.jpg))">
       <SourceType>Package</SourceType>
       <SourceId>tccReladorioDeCriacao</SourceId>

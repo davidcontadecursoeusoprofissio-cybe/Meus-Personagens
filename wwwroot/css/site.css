@@ -8,18 +8,121 @@
 ========================================= */
 
 body {
-    background: radial-gradient(circle, #6b452d, #24150d);
-    color: #3b2818;
+    background: radial-gradient(circle, #51321f, #1c100a);
+    color: #d8b568;
     font-family: Georgia, 'Times New Roman', serif;
 }
 
-/* CARTAS DOS PERSONAGENS */
+/* =========================================
+   MENU
+========================================= */
+
+.navbar {
+    background: #24150d !important;
+    border-bottom: 2px solid #a47b46;
+}
+
+.navbar-brand,
+.nav-link {
+    color: #e3c477 !important;
+}
+
+.nav-link:hover,
+.navbar-brand:hover {
+    color: #fff0bd !important;
+}
+
+/* =========================================
+   PÁGINA PRINCIPAL
+========================================= */
+
+.biblioteca-container,
+.livro-container {
+    background: transparent;
+    color: #d8b568;
+    min-height: 80vh;
+    padding: 35px 20px;
+}
+
+/* =========================================
+   CAPA DO LIVRO
+========================================= */
+
+.capa-livro {
+    background: linear-gradient(145deg, #70472b, #321b10);
+    border: 8px double #b28a4c;
+    box-shadow: 0 15px 30px rgba(0,0,0,.7);
+}
+
+.capa-titulo h1 {
+    color: #e7c879;
+}
+
+.capa-titulo p,
+.ornamento {
+    color: #d8b568;
+}
+
+.botao-abrir {
+    background: #3b2417;
+    color: #e7c879;
+    border: 2px solid #c29a52;
+    padding: 12px 30px;
+    cursor: pointer;
+}
+
+.botao-abrir:hover {
+    background: #70472b;
+    color: #fff0bd;
+}
+
+/* =========================================
+   PÁGINAS DO LIVRO
+========================================= */
+
+.pagina {
+    background: linear-gradient(145deg, #4b2e1d, #302014);
+    border: 5px double #a47b46;
+    color: #e0c17b;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.6);
+}
+
+.pagina h1,
+.pagina h2,
+.pagina h3 {
+    color: #edcf82;
+}
+
+.pagina p,
+.pagina strong,
+.pagina label {
+    color: #e0c17b;
+}
+
+.pagina hr {
+    border-color: #b28a4c;
+}
+
+.selo-antigo {
+    color: #e7c879;
+}
+
+.texto-antigo {
+    color: #d8b568;
+}
+
+/* =========================================
+   CARTAS DOS PERSONAGENS
+   MANTENDO AS CORES ORIGINAIS
+========================================= */
 
 .cartas-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 30px;
-    padding: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 190px));
+    justify-content: center;
+    gap: 25px;
+    padding: 25px 15px;
     max-width: 1200px;
     margin: auto;
 }
@@ -28,11 +131,12 @@ body {
     background: linear-gradient(145deg, #f5e6c5, #d8bd8c);
     border: 8px double #79552f;
     border-radius: 8px;
-    padding: 15px;
+    padding: 10px;
     text-align: center;
     box-shadow: 5px 8px 15px rgba(0, 0, 0, .6);
     transition: .4s;
     position: relative;
+    width: 190px;
 }
 
 .carta-personagem:hover {
@@ -42,24 +146,38 @@ body {
 
 .carta-moldura {
     border: 3px solid #9b7445;
-    padding: 8px;
+    padding: 6px;
     background: #e8d4aa;
+    height: 255px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+}
+
+.carta-numero {
+    color: #57351e;
+    font-weight: bold;
+    font-size: 13px;
+    padding: 3px;
 }
 
 .carta-personagem img {
     width: 100%;
-    height: 260px;
+    height: 175px;
     object-fit: cover;
     border: 3px solid #79552f;
 }
 
 .carta-nome {
-    font-size: 23px;
+    font-size: 17px;
     font-weight: bold;
     color: #57351e;
-    margin-top: 15px;
+    margin-top: 8px;
     border-bottom: 2px solid #9b7445;
-    padding-bottom: 10px;
+    padding-bottom: 7px;
+    width: 100%;
+    overflow-wrap: anywhere;
 }
 
 .carta-personagem a {
@@ -67,7 +185,29 @@ body {
     text-decoration: none;
 }
 
-/* PERGAMINHO */
+.carta-sem-imagem {
+    width: 100%;
+    height: 175px;
+    background: #e8d4aa;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #79552f;
+}
+
+.carta-ornamento {
+    color: #79552f;
+    margin-top: auto;
+}
+
+.carta-personagem form {
+    text-align: center;
+}
+
+/* =========================================
+   PERGAMINHO
+========================================= */
 
 .pergaminho {
     background: linear-gradient(135deg, #f5e6c5, #dfc69a);
@@ -77,52 +217,110 @@ body {
     box-shadow: 0 10px 25px rgba(0, 0, 0, .5);
 }
 
-/* LIVRO DE CADASTRO */
+/* =========================================
+   LIVRO DE CADASTRO
+========================================= */
 
 .livro-cadastro {
-    background: #e8d4aa;
+    background: #3b2417;
     border: 12px solid #57351e;
     border-radius: 8px;
     padding: 30px;
     box-shadow: 0 15px 30px rgba(0, 0, 0, .6);
+    color: #e0c17b;
 }
 
-/* DETALHES DO PERSONAGEM */
+.livro-cadastro h1,
+.livro-cadastro h2 {
+    color: #edcf82;
+}
+
+/* NAVEGAÇÃO DAS FOLHAS */
+
+.livro-cadastro .folha-form {
+    display: none;
+}
+
+.livro-cadastro .folha-form.ativa {
+    display: block;
+}
+
+/* =========================================
+   DETALHES DO PERSONAGEM
+========================================= */
 
 .livro-detalhes {
-    background: linear-gradient(135deg, #f5e6c5, #dfc69a);
+    background: #3b2417;
     border: 10px double #79552f;
     padding: 25px;
     box-shadow: 0 12px 25px rgba(0, 0, 0, .6);
+    color: #e0c17b;
 }
 
-/* TÍTULOS */
+.livro-detalhes h1,
+.livro-detalhes h2,
+.livro-detalhes h3 {
+    color: #edcf82;
+}
+
+.livro-detalhes p,
+.livro-detalhes strong {
+    color: #e0c17b;
+}
+
+.livro-detalhes hr {
+    border-color: #a47b46;
+}
+
+/* =========================================
+   TÍTULOS
+========================================= */
 
 .livro-cadastro h1,
 .livro-detalhes h1,
 .pergaminho h1 {
-    color: #57351e;
     font-family: Georgia, serif;
-    border-bottom: 2px solid #9b7445;
+    border-bottom: 2px solid #b28a4c;
     padding-bottom: 12px;
 }
 
-/* CAMPOS */
+/* =========================================
+   CAMPOS
+========================================= */
 
 .livro-cadastro input,
 .livro-cadastro textarea,
 .livro-cadastro select {
-    background: #fff4dc;
-    border: 1px solid #9b7445;
+    background: #29190f;
+    border: 1px solid #a47b46;
     border-radius: 5px;
     padding: 11px;
-    color: #3b2818;
+    color: #f0d28a;
+    width: 100%;
 }
 
-/* BOTÕES */
+.livro-cadastro label {
+    display: block;
+    color: #edcf82;
+    margin-top: 15px;
+    margin-bottom: 6px;
+}
+
+.livro-cadastro input:focus,
+.livro-cadastro textarea:focus,
+.livro-cadastro select:focus {
+    border-color: #e7c879;
+    outline: none;
+    box-shadow: 0 0 5px #a47b46;
+}
+
+/* =========================================
+   BOTÕES
+========================================= */
 
 .livro-cadastro button,
-.livro-detalhes button {
+.livro-detalhes button,
+.botao-livro {
     background: #684326;
     color: #f5e6c5;
     border: 2px solid #a47b46;
@@ -131,24 +329,101 @@ body {
     cursor: pointer;
     font-family: Georgia, serif;
     transition: .3s;
+    text-decoration: none;
 }
 
 .livro-cadastro button:hover,
-.livro-detalhes button:hover {
+.livro-detalhes button:hover,
+.botao-livro:hover {
     background: #8a5b32;
+    color: #fff0bd;
 }
 
-/* CELULAR */
+.botao-apagar {
+    background: #684326;
+    color: #f5e6c5;
+    border: 2px solid #a47b46;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* =========================================
+   GALERIA DE IMAGENS DOS DETALHES
+========================================= */
+
+.galeria-antiga {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 20px;
+}
+
+.imagem-antiga img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border: 3px solid #a47b46;
+}
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.footer {
+    background: #24150d;
+    color: #d8b568;
+    text-align: center;
+    padding: 20px;
+    border-top: 2px solid #a47b46;
+}
+
+/* =========================================
+   CELULAR
+========================================= */
 
 @media (max-width: 768px) {
+
     .cartas-container {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
         padding: 15px;
+    }
+
+    .carta-personagem {
+        width: 100%;
+    }
+
+    .carta-moldura {
+        height: 230px;
+    }
+
+    .carta-personagem img,
+    .carta-sem-imagem {
+        height: 150px;
+    }
+
+    .carta-nome {
+        font-size: 15px;
     }
 
     .livro-cadastro,
     .livro-detalhes,
     .pergaminho {
         padding: 15px;
+    }
+
+    .pagina {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 380px) {
+    .cartas-container {
+        grid-template-columns: 1fr;
+    }
+
+    .carta-personagem {
+        max-width: 190px;
+        margin: auto;
     }
 }
